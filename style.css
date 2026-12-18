@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#162f2a;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+nav,main{width:min(1110px,92%);margin:auto}
+header{background:white;border-bottom:1px solid #dce4df}
+nav,.heading,.intro,.actions,footer,nav strong,label,button{display:flex;align-items:center;gap:10px}
+nav,.intro,.heading{justify-content:space-between}
+nav{height:72px}
+nav strong{font-size:22px;letter-spacing:-.9px}
+button,select{font-family:inherit;font-size:14px;font-weight:600;background:white;color:#304d45;cursor:pointer;border:1px solid #d4dfd9;border-radius:9px;padding:11px 16px}
+button:hover,select:hover{background:#edf4f0}
+#help{border:none;padding:8px}
+#help span{border:1.5px solid;border-radius:50%;width:17px;line-height:15px;font-size:12px}
+.intro{margin:42px 0 26px;align-items:end}
+h1,h2,h3,p,blockquote{margin:0}
+h1{font-size:clamp(32px,4vw,44px);letter-spacing:-1.9px;line-height:1.2}
+p,footer,#count,.picker{color:#586d67}
+.intro p{margin-top:8px;font-size:16px}
+.picker{font-size:14px}
+select{min-width:162px}
+.grid{display:grid;grid-template-columns:1fr 1.06fr;gap:22px;align-items:start}
+form,section,dialog{min-width:0;background:white;border:1px solid #dce4df;border-radius:18px;padding:26px;box-shadow:0 3px 9px #17352605}
+label{font-size:17px;font-weight:600}
+label svg,footer svg{width:19px;height:19px;fill:none;stroke:#126452;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+textarea{display:block;resize:vertical;margin:12px 0 24px;width:100%;border:1px solid #cedbd4;border-radius:10px;padding:15px;background:#fbfcfb;font:inherit;line-height:1.65;color:#263e38;height:152px}
+:focus-visible{outline:3px solid #80beaa;outline-offset:2px}
+.actions{justify-content:flex-end}
+.primary{background:#126452;color:white;border-color:transparent;padding:11px 20px;gap:16px}
+.primary:hover{background:#09493c}
+.primary span{font-size:21px;line-height:18px}
+h2{font-size:21px;letter-spacing:-.6px}
+#count,article p,blockquote{font-size:14px}
+#summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0 5px}
+#summary div{display:grid;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600}
+#summary strong{font-size:25px;line-height:1.25}
+.supported{background:#e2f5ec;color:#12654e}
+.unsupported{background:#fff2d9;color:#87520b}
+.contradicted{background:#fce9e7;color:#a33834}
+article{padding:19px 0;overflow-wrap:anywhere}
+article+article{border-top:1px solid #e0e7e3}
+article:last-child{padding-bottom:0}
+.badge{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12px;padding:3px 10px;border-radius:20px}
+.badge:before{content:"";width:6px;height:6px;background:currentColor;border-radius:100%}
+h3{font-size:17px;letter-spacing:-.25px;margin:7px 0 3px}
+blockquote{margin-top:10px;border-left:3px solid #98b8ac;background:#f5f8f6;padding:9px 12px;color:#405e55}
+blockquote:before{content:"Policy · ";font-weight:600}
+footer{margin:18px 0 40px;font-size:13px;gap:6px}
+footer svg{width:15px}
+dialog{width:min(460px,92%);color:inherit}
+dialog::backdrop{background:#10282266}
+dialog p{margin:15px 0}
+@media(max-width:800px){
+.grid{grid-template-columns:1fr}
+.intro{align-items:start;flex-direction:column;gap:18px;margin:25px 0 18px}
+form,section{padding:18px}
+textarea{height:135px}
+#results{scroll-margin-top:20px}
+}
+@media(max-width:480px){
+#summary div{padding:10px 4px;text-align:center;font-size:11px}
+#summary{gap:4px}
+nav strong{font-size:19px}
+#help{font-size:13px}
+}

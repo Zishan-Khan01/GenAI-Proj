@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proofline · Policy checker</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="examples.js"></script>
+<script defer src="checker.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav>
+<strong><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#126452"/><path d="M9 10h17M9 16h10M9 22h4M17 23l4 4 8-10" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Proofline</strong>
+<button id="help">How it works <span>?</span></button>
+</nav></header>
+<main>
+<div class="intro"><div><h1>Policy checker</h1>
+<p>Check each claim in an AI answer against a reference policy.</p></div>
+<label class="picker">Example <select id="example"><option value="">Custom text</option></select></label></div>
+<div class="grid">
+<form>
+<label for="policy"><svg viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v6h5M9 12h6M9 16h4"/></svg>Reference policy</label>
+<textarea required id="policy" placeholder="Paste the original policy here…"></textarea>
+<label for="answer"><svg viewBox="0 0 24 24"><path d="M4 3h16q2 0 2 2v11q0 2-2 2H9l-6 4V5q0-2 1-2zM8 9h9M8 13h5"/></svg>AI answer</label>
+<textarea required id="answer" placeholder="Paste the reply you want to check…"></textarea>
+<div class="actions"><button type="reset">Clear</button><button class="primary">Check answer <span>→</span></button></div>
+</form>
+<section aria-labelledby="results">
+<div class="heading"><h2 id="results">Claim review</h2><span id="count" role="status"></span></div>
+<div id="summary"></div>
+<div id="list"></div>
+</section>
+</div>
+<footer><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Your text stays in this browser.</footer>
+</main>
+<dialog><h2>How it works</h2>
+<p>Paste a policy and a reply, then select Check answer. Proofline compares sentences and some joined clauses using local rules.</p>
+<p><b>Supported</b> means the wording matches after small changes like “may return” to “can return”.</p>
+<p><b>Unsupported</b> means there’s no clear match. The claim may still be true.</p>
+<p><b>Contradicted</b> flags direct negation or a different fixed price or duration in otherwise matching text.</p>
+<p>Review the quotes yourself. Rephrasing and conditions in earlier sentences can fool the checker.</p>
+<button class="primary" id="close">Got it</button></dialog>
+</body></html>
